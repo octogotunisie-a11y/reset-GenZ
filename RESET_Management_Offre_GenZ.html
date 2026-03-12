@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESET Management – Offre Gen Z | OCTOGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --steel-dark: #0d1117;
+    --steel-mid: #161b22;
+    --steel-light: #21262d;
+    --steel-border: #30363d;
+    --orange-fire: #f97316;
+    --orange-glow: #fb923c;
+    --orange-dim: rgba(249,115,22,0.15);
+    --orange-trace: rgba(249,115,22,0.06);
+    --white-bright: #f0f6fc;
+    --white-dim: #8b949e;
+    --white-faint: #30363d;
+    --accent-teal: #2dd4bf;
+    --accent-blue: #38bdf8;
+    --grid-line: rgba(255,255,255,0.03);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--steel-dark);
+    color: var(--white-bright);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* INDUSTRIAL GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* ── HERO COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-bg-stripe {
+    position: absolute;
+    top: 0; right: 0;
+    width: 42%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(249,115,22,0.08) 0%, rgba(249,115,22,0.02) 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .cover-diagonal {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: var(--steel-mid);
+    clip-path: polygon(0 60%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  /* hazard stripes top */
+  .hazard-bar {
+    height: 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--orange-fire) 0px,
+      var(--orange-fire) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+    opacity: 0.8;
+  }
+
+  .cover-header {
+    padding: 32px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--steel-border);
+    background: rgba(13,17,23,0.6);
+    backdrop-filter: blur(8px);
+  }
+
+  .logo-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .logo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--orange-fire);
+    text-transform: uppercase;
+  }
+
+  .logo-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--white-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .doc-meta {
+    text-align: right;
+  }
+
+  .doc-meta .date {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--white-dim);
+    letter-spacing: 1.5px;
+  }
+
+  .doc-meta .ref {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--orange-fire);
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  /* HERO BODY */
+  .cover-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px 60px;
+    position: relative;
+  }
+
+  .sector-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .sector-tag .line {
+    width: 40px;
+    height: 1px;
+    background: var(--orange-fire);
+  }
+
+  .sector-tag span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--orange-fire);
+    text-transform: uppercase;
+  }
+
+  .cover-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .cover-headline .line1 { color: var(--white-bright); display: block; }
+  .cover-headline .line2 {
+    color: var(--orange-fire);
+    display: block;
+    -webkit-text-stroke: 0px;
+    text-shadow: 0 0 40px rgba(249,115,22,0.4);
+  }
+  .cover-headline .line3 {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.15);
+    display: block;
+  }
+
+  .cover-desc {
+    max-width: 560px;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(240,246,252,0.7);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--steel-border);
+    max-width: 640px;
+  }
+
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--orange-fire);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--white-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .cover-bottom {
+    padding: 32px 64px;
+    background: var(--steel-mid);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--steel-border);
+  }
+
+  .company-info {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--white-dim);
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+
+  .scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white-dim);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .scroll-arrow {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--steel-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 96px 64px;
+    position: relative;
+    border-bottom: 1px solid var(--steel-border);
+  }
+
+  section.alt { background: var(--steel-mid); }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+
+  .section-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--orange-fire);
+    letter-spacing: 2px;
+    opacity: 0.6;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white-bright);
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--orange-fire), transparent);
+    opacity: 0.3;
+    max-width: 200px;
+  }
+
+  /* ── DIAGNOSTIC ── */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 48px;
+  }
+
+  .diag-cell {
+    background: var(--steel-light);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .diag-cell::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--orange-fire);
+  }
+
+  .diag-cell.problem::before { background: #ef4444; }
+  .diag-cell.solution::before { background: var(--accent-teal); }
+
+  .diag-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-bottom: 16px;
+  }
+
+  .diag-cell h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .diag-cell.problem h3 { color: #ef4444; }
+  .diag-cell.solution h3 { color: var(--accent-teal); }
+
+  .diag-cell p {
+    font-size: 14px;
+    color: rgba(240,246,252,0.65);
+    line-height: 1.7;
+  }
+
+  /* ── PHASE TIMELINE ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 59px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--orange-fire), var(--accent-teal), transparent);
+    opacity: 0.3;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--steel-border);
+    position: relative;
+  }
+
+  .phase:last-child { border-bottom: none; }
+
+  .phase-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .phase-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--orange-fire);
+    box-shadow: 0 0 20px rgba(249,115,22,0.5);
+    position: relative;
+    z-index: 1;
+  }
+
+  .phase:nth-child(2) .phase-dot { background: var(--accent-blue); box-shadow: 0 0 20px rgba(56,189,248,0.5); }
+  .phase:nth-child(3) .phase-dot { background: var(--accent-teal); box-shadow: 0 0 20px rgba(45,212,191,0.5); }
+
+  .phase-week {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--white-dim);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .phase-content {}
+
+  .phase-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .phase-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--orange-fire);
+    text-transform: uppercase;
+  }
+
+  .phase:nth-child(2) .phase-number { color: var(--accent-blue); }
+  .phase:nth-child(3) .phase-number { color: var(--accent-teal); }
+
+  .phase-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white-bright);
+  }
+
+  .phase-desc {
+    font-size: 14px;
+    color: rgba(240,246,252,0.6);
+    margin-bottom: 20px;
+    max-width: 620px;
+    line-height: 1.7;
+  }
+
+  .phase-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    background: var(--steel-light);
+    border: 1px solid var(--steel-border);
+    padding: 5px 12px;
+    font-size: 12px;
+    color: rgba(240,246,252,0.7);
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .deliverable {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(249,115,22,0.25);
+    font-size: 12px;
+    color: var(--orange-glow);
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .phase:nth-child(2) .deliverable {
+    background: rgba(56,189,248,0.08);
+    border-color: rgba(56,189,248,0.25);
+    color: var(--accent-blue);
+  }
+
+  .phase:nth-child(3) .deliverable {
+    background: rgba(45,212,191,0.08);
+    border-color: rgba(45,212,191,0.25);
+    color: var(--accent-teal);
+  }
+
+  /* ── 5 LEVIERS ── */
+  .leviers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+
+  .levier-card {
+    background: var(--steel-light);
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .levier-card:hover { transform: translateY(-4px); }
+
+  .levier-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .levier-card:nth-child(1)::after { background: #f97316; }
+  .levier-card:nth-child(2)::after { background: #fb923c; }
+  .levier-card:nth-child(3)::after { background: #fbbf24; }
+  .levier-card:nth-child(4)::after { background: #a3e635; }
+  .levier-card:nth-child(5)::after { background: var(--accent-teal); }
+
+  .levier-letter {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(249,115,22,0.12);
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    letter-spacing: -2px;
+  }
+
+  .levier-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .levier-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white-bright);
+    margin-bottom: 8px;
+  }
+
+  .levier-desc {
+    font-size: 12px;
+    color: rgba(240,246,252,0.55);
+    line-height: 1.6;
+  }
+
+  .levier-trigger {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--steel-border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--orange-fire);
+    letter-spacing: 1px;
+    opacity: 0.7;
+  }
+
+  /* ── OUTILS GRID ── */
+  .outils-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .outil-item {
+    background: var(--steel-light);
+    padding: 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+
+  .outil-item:hover { background: rgba(249,115,22,0.05); }
+
+  .outil-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(249,115,22,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .outil-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--white-bright);
+    margin-bottom: 6px;
+  }
+
+  .outil-text p {
+    font-size: 12px;
+    color: rgba(240,246,252,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── PRICING ── */
+  .pricing-wrapper {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .price-main {
+    background: var(--steel-light);
+    border: 1px solid rgba(249,115,22,0.3);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-main::before {
+    content: 'OFFRE COMPLÈTE';
+    position: absolute;
+    top: 20px; right: -30px;
+    background: var(--orange-fire);
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    padding: 5px 48px;
+    transform: rotate(45deg) translateX(20px);
+  }
+
+  .price-pack-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--orange-fire);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .price-amount {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--white-bright);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-currency {
+    font-size: 24px;
+    color: var(--orange-fire);
+    vertical-align: top;
+    margin-top: 12px;
+    display: inline-block;
+  }
+
+  .price-ht {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--white-dim);
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+
+  .price-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .price-includes li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(240,246,252,0.75);
+  }
+
+  .price-includes li::before {
+    content: '▸';
+    color: var(--orange-fire);
+    font-size: 12px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .payment-schedule {
+    background: var(--steel-dark);
+    padding: 20px;
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--steel-border);
+  }
+
+  .pay-step {
+    flex: 1;
+    text-align: center;
+    padding: 0 16px;
+    border-right: 1px solid var(--steel-border);
+  }
+
+  .pay-step:last-child { border-right: none; }
+
+  .pay-pct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange-fire);
+  }
+
+  .pay-label {
+    font-size: 11px;
+    color: var(--white-dim);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .price-options {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .option-card {
+    background: var(--steel-light);
+    padding: 28px 32px;
+    border-left: 3px solid var(--steel-border);
+    transition: border-color 0.2s;
+  }
+
+  .option-card:hover { border-left-color: var(--orange-fire); }
+
+  .option-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--white-bright);
+    margin-bottom: 4px;
+  }
+
+  .option-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange-fire);
+    margin-bottom: 8px;
+  }
+
+  .option-desc {
+    font-size: 12px;
+    color: rgba(240,246,252,0.45);
+    line-height: 1.5;
+  }
+
+  /* ── ROI ── */
+  .roi-block {
+    background: linear-gradient(135deg, rgba(249,115,22,0.1), rgba(249,115,22,0.02));
+    border: 1px solid rgba(249,115,22,0.2);
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .roi-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(249,115,22,0.02) 20px,
+      rgba(249,115,22,0.02) 40px
+    );
+  }
+
+  .roi-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 96px;
+    font-weight: 800;
+    color: var(--orange-fire);
+    text-shadow: 0 0 60px rgba(249,115,22,0.4);
+    line-height: 1;
+    position: relative;
+  }
+
+  .roi-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .roi-sub {
+    font-size: 14px;
+    color: rgba(240,246,252,0.5);
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .roi-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .roi-metric {
+    background: var(--steel-dark);
+    padding: 32px;
+    text-align: center;
+    border-top: 2px solid var(--steel-border);
+    position: relative;
+  }
+
+  .roi-metric.highlighted { border-top-color: var(--orange-fire); }
+
+  .roi-metric-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--white-bright);
+    line-height: 1;
+  }
+
+  .roi-metric.highlighted .roi-metric-val { color: var(--orange-fire); }
+
+  .roi-metric-label {
+    font-size: 12px;
+    color: var(--white-dim);
+    margin-top: 8px;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── GARANTIES ── */
+  .garanties-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .garantie-item {
+    background: var(--steel-light);
+    padding: 32px;
+    display: flex;
+    gap: 20px;
+  }
+
+  .garantie-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--orange-dim);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 44px;
+    color: rgba(249,115,22,0.2);
+  }
+
+  .garantie-content h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--white-bright);
+    margin-bottom: 8px;
+  }
+
+  .garantie-content p {
+    font-size: 13px;
+    color: rgba(240,246,252,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── NEXT STEPS ── */
+  .steps-flow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 64px;
+  }
+
+  .step-block {
+    flex: 1;
+    padding: 32px;
+    background: var(--steel-light);
+    position: relative;
+  }
+
+  .step-connector {
+    width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    flex-shrink: 0;
+    background: var(--steel-dark);
+    color: var(--orange-fire);
+    font-size: 18px;
+  }
+
+  .step-n {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--orange-fire);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--white-bright);
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: rgba(240,246,252,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--steel-mid);
+    padding: 96px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-quote {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 3.5vw, 36px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--white-bright);
+    max-width: 800px;
+    margin-bottom: 56px;
+    border-left: 4px solid var(--orange-fire);
+    padding-left: 32px;
+  }
+
+  .closing-quote em {
+    font-style: normal;
+    color: var(--orange-fire);
+  }
+
+  .closing-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    padding-top: 40px;
+    border-top: 1px solid var(--steel-border);
+  }
+
+  .contact-block h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white-bright);
+    margin-bottom: 4px;
+  }
+
+  .contact-block .title {
+    font-size: 14px;
+    color: var(--orange-fire);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .contact-details a,
+  .contact-details span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: rgba(240,246,252,0.6);
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--orange-fire);
+    color: #000;
+    padding: 16px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--orange-glow);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: var(--white-dim);
+    padding: 12px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 1px solid var(--steel-border);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--white-dim);
+    color: var(--white-bright);
+  }
+
+  .validity-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--white-dim);
+    letter-spacing: 1.5px;
+    text-align: right;
+  }
+
+  /* Footer bar */
+  .footer-bar {
+    background: var(--steel-dark);
+    border-top: 1px solid var(--steel-border);
+    padding: 20px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bar .left {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--white-faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .footer-bar .right {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--white-faint);
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .cover-headline { animation: fadeUp 0.8s ease both; }
+  .cover-desc { animation: fadeUp 0.8s 0.15s ease both; }
+  .cover-stats { animation: fadeUp 0.8s 0.3s ease both; }
+  .sector-tag { animation: fadeUp 0.6s ease both; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    section { padding: 64px 32px; }
+    .cover-body { padding: 60px 32px 40px; }
+    .cover-header, .cover-bottom { padding: 24px 32px; }
+    .leviers-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .pricing-wrapper { grid-template-columns: 1fr; }
+    .roi-metrics { grid-template-columns: 1fr; }
+    .steps-flow { flex-direction: column; }
+    .step-connector { display: none; }
+    .garanties-grid { grid-template-columns: 1fr; }
+    .closing-footer { grid-template-columns: 1fr; }
+    .cta-block { align-items: flex-start; }
+    .outils-grid { grid-template-columns: 1fr; }
+    .diag-grid { grid-template-columns: 1fr; }
+    .leviers-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-bar { padding: 16px 32px; flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════════════════════════════════
+       COVER / HERO
+  ══════════════════════════════════════════ -->
+  <div class="cover">
+    <div class="cover-bg-stripe"></div>
+    <div class="cover-diagonal"></div>
+
+    <div>
+      <div class="hazard-bar"></div>
+      <div class="cover-header">
+        <div class="logo-block">
+          <div class="logo-name">RESET Management</div>
+          <div class="logo-sub">OCTOGO · Neurosciences Appliquées</div>
+        </div>
+        <div class="doc-meta">
+          <div class="date">12 MARS 2026</div>
+          <div class="ref">REF: RST-GENZ-2026-001</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-body">
+      <div class="sector-tag">
+        <div class="line"></div>
+        <span>Filiale Câblage Automobile · 1&nbsp;900 collaborateurs</span>
+      </div>
+
+      <h1 class="cover-headline">
+        <span class="line1">Parcours</span>
+        <span class="line2">RESET Gen Z</span>
+        <span class="line3">Management de proximité</span>
+      </h1>
+
+      <p class="cover-desc">
+        Accompagnement neuro-relationnel intensif de 10 semaines pour transformer 
+        le conflit intergénérationnel en levier stratégique de performance.
+      </p>
+
+      <div class="cover-stats">
+        <div class="stat-item">
+          <div class="stat-num">10</div>
+          <div class="stat-label">Semaines</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Phases</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">−30%</div>
+          <div class="stat-label">Tensions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">+25%</div>
+          <div class="stat-label">Engagement Gen Z</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">×3</div>
+          <div class="stat-label">Feedbacks positifs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <div class="company-info">
+        FREDJ BOUSLAMA · EXPERT RESET MANAGEMENT<br>
+        fredj@resetmanagement.tn · +216 XX XXX XXX
+      </div>
+      <div class="scroll-hint">
+        Défiler
+        <div class="scroll-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M6 2v8M2 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       01 — DIAGNOSTIC
+  ══════════════════════════════════════════ -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Contexte & Diagnostic</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="diag-grid">
+      <div class="diag-cell problem">
+        <div class="diag-tag">▪ Problème identifié</div>
+        <h3>Management de Guerre</h3>
+        <p>Votre enquête interne révèle un conflit intergénérationnel structurel : les team leaders et chefs d'équipe, formés au style directif classique, rencontrent une résistance croissante de la part des opérateurs Gen Z. Résultat : désengagement, tensions quotidiennes et perte de productivité sur les lignes.</p>
+      </div>
+      <div class="diag-cell solution">
+        <div class="diag-tag">▪ Notre réponse</div>
+        <h3>Management Durable</h3>
+        <p>Le modèle RESET transforme ce défi en levier compétitif. En passant de l'autorité hiérarchique brute à une autorité relationnelle neuro-adaptée, vos managers deviennent capables d'engager, encadrer et faire performer la Génération Z — sans perdre leur posture d'autorité.</p>
+      </div>
+      <div class="diag-cell" style="grid-column: 1/-1; --border-color: var(--accent-blue);">
+        <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent-blue)"></div>
+        <div class="diag-tag">▪ Le point de collision neuro-relationnel</div>
+        <h3 style="color: var(--accent-blue); font-size:18px;">La même situation — deux lectures cérébrales opposées</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:20px;">
+          <div style="background:var(--steel-dark);padding:20px;text-align:center;">
+            <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--white-dim);letter-spacing:2px;margin-bottom:8px;">SITUATION</div>
+            <div style="font-size:13px;color:rgba(240,246,252,0.7);">Ordre direct<br>Recadrage sec<br>Pas d'explication<br>Contrôle du travail</div>
+          </div>
+          <div style="background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.15);padding:20px;text-align:center;">
+            <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#ef4444;letter-spacing:2px;margin-bottom:8px;">LECTURE MANAGER</div>
+            <div style="font-size:13px;color:rgba(240,246,252,0.7);">Efficacité<br>Correction normale<br>Gain de temps<br>Exigence</div>
+          </div>
+          <div style="background:rgba(45,212,191,0.05);border:1px solid rgba(45,212,191,0.15);padding:20px;text-align:center;">
+            <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--accent-teal);letter-spacing:2px;margin-bottom:8px;">LECTURE GEN Z</div>
+            <div style="font-size:13px;color:rgba(240,246,252,0.7);">Domination<br>Humiliation<br>Manque de respect<br>Méfiance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       02 — PARCOURS
+  ══════════════════════════════════════════ -->
+  <section class="alt">
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Déroulé du Parcours 10 Semaines</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="phase">
+        <div class="phase-marker">
+          <div class="phase-dot"></div>
+          <div class="phase-week">SEM. 1</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-head">
+            <span class="phase-number">Phase 01</span>
+            <h3 class="phase-name">Diagnostic Terrain</h3>
+          </div>
+          <p class="phase-desc">
+            Immersion complète dans votre réalité opérationnelle. Observation directe sur les lignes, entretiens flash auprès de 20 team leaders et 30 opérateurs Gen Z. Cartographie précise des tensions sur les 5 leviers RESET.
+          </p>
+          <div class="phase-items">
+            <span class="tag">20 team leaders interviewés</span>
+            <span class="tag">30 opérateurs Gen Z</span>
+            <span class="tag">Observation sur lignes</span>
+            <span class="tag">Mini-diagnostic RESET</span>
+          </div>
+          <div class="deliverable">▸ LIVRABLE : Rapport + Cartographie radar des tensions (Excel)</div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-marker">
+          <div class="phase-dot"></div>
+          <div class="phase-week">SEM. 2–3</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-head">
+            <span class="phase-number">Phase 02</span>
+            <h3 class="phase-name">Formation « Piqûre de Rappel »</h3>
+          </div>
+          <p class="phase-desc">
+            2 jours consécutifs (14h) de formation intensive adaptée au contexte câblage automobile. Du management de guerre au modèle RESET — 5 leviers pratiques, ateliers de micro-comportements, recadrage, feedback, délégation. Chaque manager repart avec son « Contrat RESET personnel ».
+          </p>
+          <div class="phase-items">
+            <span class="tag">14h de formation</span>
+            <span class="tag">Exemples câblage auto</span>
+            <span class="tag">Ateliers pratiques</span>
+            <span class="tag">Contrat RESET personnel</span>
+            <span class="tag">Attestation officielle</span>
+          </div>
+          <div class="deliverable">▸ LIVRABLE : Supports HD + Carte RESET de poche plastifiée + Attestation</div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-marker">
+          <div class="phase-dot"></div>
+          <div class="phase-week">SEM. 3–10</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-head">
+            <span class="phase-number">Phase 03</span>
+            <h3 class="phase-name">Coaching Terrain & Ancrage</h3>
+          </div>
+          <p class="phase-desc">
+            8 semaines d'accompagnement terrain intensif. Le vrai changement se produit dans le quotidien des lignes — pas en salle. Observation directe, corrections en temps réel, débriefs collectifs et suivi individuel hebdomadaire pour ancrer durablement les nouveaux comportements.
+          </p>
+          <div class="phase-items">
+            <span class="tag">4 demi-journées terrain</span>
+            <span class="tag">2 débriefs collectifs</span>
+            <span class="tag">Suivi hebdo WhatsApp</span>
+            <span class="tag">Appel 15 min / semaine</span>
+            <span class="tag">Journal du manager</span>
+          </div>
+          <div class="deliverable">▸ LIVRABLE : Rapport final ROI + Tableau de bord Excel automatique (5 leviers + radar)</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       03 — MODÈLE RESET / 5 LEVIERS
+  ══════════════════════════════════════════ -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Le Modèle RESET — 5 Leviers Neuro-relationnels</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="leviers-grid">
+      <div class="levier-card">
+        <div class="levier-letter">R</div>
+        <div class="levier-icon">🎯</div>
+        <div class="levier-name">Sens</div>
+        <div class="levier-desc">Le cerveau cherche à comprendre le pourquoi de chaque action. Sans sens, la consigne est perçue comme arbitraire.</div>
+        <div class="levier-trigger">DÉCLENCHEUR : dopamine</div>
+      </div>
+      <div class="levier-card">
+        <div class="levier-letter">E</div>
+        <div class="levier-icon">🤝</div>
+        <div class="levier-name">Équité</div>
+        <div class="levier-desc">La Gen Z détecte instantanément l'injustice. La perception d'inégalité active les mêmes zones que la douleur physique.</div>
+        <div class="levier-trigger">DÉCLENCHEUR : cortex préfrontal</div>
+      </div>
+      <div class="levier-card">
+        <div class="levier-letter">S</div>
+        <div class="levier-icon">⭐</div>
+        <div class="levier-name">Statut Social</div>
+        <div class="levier-desc">Le respect de la dignité individuelle est non-négociable. Un recadrage public est vécu comme une attaque identitaire.</div>
+        <div class="levier-trigger">DÉCLENCHEUR : amygdale</div>
+      </div>
+      <div class="levier-card">
+        <div class="levier-letter">E</div>
+        <div class="levier-icon">💬</div>
+        <div class="levier-name">Expression</div>
+        <div class="levier-desc">La Gen Z attend du feedback fréquent et clair. L'absence de reconnaissance équivaut à l'invisibilité.</div>
+        <div class="levier-trigger">DÉCLENCHEUR : reconnaissance</div>
+      </div>
+      <div class="levier-card">
+        <div class="levier-letter">T</div>
+        <div class="levier-icon">🔗</div>
+        <div class="levier-name">Relation</div>
+        <div class="levier-desc">L'engagement passe par la qualité du lien manager-collaborateur. Confiance = performance. Ocytocine = coopération.</div>
+        <div class="levier-trigger">DÉCLENCHEUR : ocytocine</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       04 — OUTILS INCLUS
+  ══════════════════════════════════════════ -->
+  <section class="alt">
+    <div class="section-label">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Outils Inclus</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="outils-grid">
+      <div class="outil-item">
+        <div class="outil-icon">📊</div>
+        <div class="outil-text">
+          <h4>Protocole Mesure d'Impact</h4>
+          <p>Questionnaires T0/T2/T3 basés sur le modèle Kirkpatrick + ROI. Mesure chiffrée avant/après de chaque levier RESET.</p>
+        </div>
+      </div>
+      <div class="outil-item">
+        <div class="outil-icon">🔍</div>
+        <div class="outil-text">
+          <h4>Grille d'Observation Terrain</h4>
+          <p>Remplie en live sur les lignes de production. Capture les micro-comportements managériaux invisibles à l'œil nu.</p>
+        </div>
+      </div>
+      <div class="outil-item">
+        <div class="outil-icon">📋</div>
+        <div class="outil-text">
+          <h4>Fiche Débrief Post-Observation</h4>
+          <p>Structure de debriefing individuel pour chaque session terrain. Correction en temps réel des postures managériales.</p>
+        </div>
+      </div>
+      <div class="outil-item">
+        <div class="outil-icon">🃏</div>
+        <div class="outil-text">
+          <h4>Carte RESET de Poche</h4>
+          <p>Carte plastifiée format portefeuille. Les 5 leviers + micro-comportements-clés en un coup d'œil, sur la ligne.</p>
+        </div>
+      </div>
+      <div class="outil-item">
+        <div class="outil-icon">📈</div>
+        <div class="outil-text">
+          <h4>Tableau de Bord Excel Auto</h4>
+          <p>5 leviers + graphiques radar automatiques. Suivi de la progression en temps réel. Rapport ROI intégré.</p>
+        </div>
+      </div>
+      <div class="outil-item">
+        <div class="outil-icon">📄</div>
+        <div class="outil-text">
+          <h4>Rapport Final ROI</h4>
+          <p>2 pages de synthèse chiffrée + témoignages. Document prêt à présenter à votre direction générale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       05 — ROI
+  ══════════════════════════════════════════ -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Retour sur Investissement</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="roi-block">
+      <div class="roi-label">Retour sur investissement estimé sur 12 mois</div>
+      <div class="roi-number">800 – 1200%</div>
+      <p class="roi-sub" style="margin-top:16px;">Basé sur les études neuro-leadership appliqué + données Gallup contexte tunisien 2025. Réduction du turnover, baisse de l'absentéisme et gains de productivité mesurables dès la 6e semaine.</p>
+    </div>
+
+    <div class="roi-metrics">
+      <div class="roi-metric highlighted">
+        <div class="roi-metric-val">−30%</div>
+        <div class="roi-metric-label">Tensions intergénérationnelles<br>mesurées dès la semaine 6</div>
+      </div>
+      <div class="roi-metric">
+        <div class="roi-metric-val">+15–25%</div>
+        <div class="roi-metric-label">Engagement opérateurs<br>Gen Z sur les lignes</div>
+      </div>
+      <div class="roi-metric">
+        <div class="roi-metric-val">×3</div>
+        <div class="roi-metric-label">Feedbacks positifs<br>chef d'équipe → opérateur</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       06 — OFFRE FINANCIÈRE
+  ══════════════════════════════════════════ -->
+  <section class="alt">
+    <div class="section-label">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Offre Financière</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="pricing-wrapper">
+      <div class="price-main">
+        <div class="price-pack-name">▸ Pack Complet · RESET Gen Z</div>
+        <div class="price-amount">
+          <span style="font-size:32px;vertical-align:top;display:inline-block;margin-top:12px;margin-right:4px;color:var(--white-dim);">TND</span>27&nbsp;500
+        </div>
+        <div class="price-ht">HORS TAXES · TVA 19% SI APPLICABLE</div>
+
+        <ul class="price-includes">
+          <li>Diagnostic terrain complet (semaine 1)</li>
+          <li>Formation intensive 2 jours (14h) — tous supports inclus</li>
+          <li>Coaching terrain 8 semaines — 4 demi-journées sur lignes</li>
+          <li>Tous outils digitaux + imprimables</li>
+          <li>Suivi WhatsApp illimité pendant 10 semaines</li>
+          <li>Rapport final ROI + tableau de bord Excel</li>
+        </ul>
+
+        <div class="payment-schedule">
+          <div class="pay-step">
+            <div class="pay-pct">40%</div>
+            <div class="pay-label">À la<br>signature</div>
+          </div>
+          <div class="pay-step">
+            <div class="pay-pct">30%</div>
+            <div class="pay-label">Après la<br>formation</div>
+          </div>
+          <div class="pay-step">
+            <div class="pay-pct">30%</div>
+            <div class="pay-label">Remise<br>rapport final</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-options">
+        <div style="padding:20px 0 16px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--white-dim);letter-spacing:3px;text-transform:uppercase;">
+          Options modulaires
+        </div>
+        <div class="option-card">
+          <div class="option-name">Formation Seule</div>
+          <div class="option-price">9 500 <span style="font-size:14px;color:var(--white-dim);">TND HT</span></div>
+          <div class="option-desc">2 jours complets · Supports HD · Carte RESET · Attestation</div>
+        </div>
+        <div class="option-card">
+          <div class="option-name">Coaching Terrain Seul</div>
+          <div class="option-price">21 000 <span style="font-size:14px;color:var(--white-dim);">TND HT</span></div>
+          <div class="option-desc">8 semaines · Outils complets · Rapport ROI final</div>
+        </div>
+        <div class="option-card">
+          <div class="option-name">Diagnostic Seul</div>
+          <div class="option-price">4 500 <span style="font-size:14px;color:var(--white-dim);">TND HT</span></div>
+          <div class="option-desc">Cartographie complète des tensions · Rapport + Radar visuel</div>
+        </div>
+
+        <div style="background:var(--steel-dark);border:1px solid var(--steel-border);padding:20px;margin-top:2px;">
+          <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--orange-fire);letter-spacing:2px;margin-bottom:8px;">⏱ VALIDITÉ DE L'OFFRE</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--white-bright);">15 JOURS</div>
+          <div style="font-size:12px;color:var(--white-dim);margin-top:4px;">Démarrage diagnostic sous 7 jours après signature</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       07 — GARANTIES
+  ══════════════════════════════════════════ -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Garanties & Valeur Ajoutée</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="garanties-grid">
+      <div class="garantie-item">
+        <div class="garantie-num">01</div>
+        <div class="garantie-content">
+          <h4>100% Secteur Automobile</h4>
+          <p>Tous les exemples, cas pratiques et exercices sont adaptés à votre réalité : rythme de ligne, contrôle qualité production, management en environnement contraint. Aucune généralisation abstraite.</p>
+        </div>
+      </div>
+      <div class="garantie-item">
+        <div class="garantie-num">02</div>
+        <div class="garantie-content">
+          <h4>Neurosciences Validées</h4>
+          <p>Approche fondée sur les mécanismes cérébraux réels (dopamine, ocytocine, amygdale). Pas de théorie générale — des leviers neuropsychologiques directement actionnables sur le terrain.</p>
+        </div>
+      </div>
+      <div class="garantie-item">
+        <div class="garantie-num">03</div>
+        <div class="garantie-content">
+          <h4>Impact Chiffré Avant/Après</h4>
+          <p>Protocole scientifique complet (Kirkpatrick + ROI) avec mesures à T0, T2 et T3. Vous disposez de données concrètes pour justifier l'investissement devant votre direction générale.</p>
+        </div>
+      </div>
+      <div class="garantie-item">
+        <div class="garantie-num">04</div>
+        <div class="garantie-content">
+          <h4>Extensible au Groupe</h4>
+          <p>Le parcours est conçu pour être dupliqué. En cas de résultats concluants, il peut être déployé sur d'autres sites ou filiales du groupe avec une tarification préférentielle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       08 — PROCHAINES ÉTAPES
+  ══════════════════════════════════════════ -->
+  <section class="alt">
+    <div class="section-label">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Prochaines Étapes</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="steps-flow">
+      <div class="step-block">
+        <div class="step-n">ÉTAPE 01</div>
+        <div class="step-title">Appel de validation</div>
+        <div class="step-desc">30 minutes pour aligner les objectifs, confirmer le périmètre et répondre à vos questions. Dès demain ou après-demain.</div>
+      </div>
+      <div class="step-connector">→</div>
+      <div class="step-block">
+        <div class="step-n">ÉTAPE 02</div>
+        <div class="step-title">Signature & démarrage</div>
+        <div class="step-desc">Lancement du diagnostic terrain dans les 7 jours suivant la signature. Paiement 40% à cette étape.</div>
+      </div>
+      <div class="step-connector">→</div>
+      <div class="step-block">
+        <div class="step-n">ÉTAPE 03</div>
+        <div class="step-title">Formation semaine 2</div>
+        <div class="step-desc">2 jours intensifs sur site. Vos managers repartent avec leurs outils opérationnels. Paiement 30%.</div>
+      </div>
+      <div class="step-connector">→</div>
+      <div class="step-block">
+        <div class="step-n">ÉTAPE 04</div>
+        <div class="step-title">Rapport ROI final</div>
+        <div class="step-desc">Remise du rapport d'impact chiffré à l'issue des 10 semaines. Paiement solde 30%.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       CLOSING
+  ══════════════════════════════════════════ -->
+  <div class="closing">
+    <div class="closing-quote">
+      « Avec RESET Management, vous ne formez pas seulement vos chefs d'équipe : vous transformez durablement votre management de proximité pour que la <em>Génération Z</em> devienne votre plus grand atout compétitif. »
+    </div>
+
+    <div class="closing-footer">
+      <div class="contact-block">
+        <h3>Fredj Bouslama</h3>
+        <div class="title">Expert RESET Management & Neurosciences Appliquées · OCTOGO</div>
+        <div class="contact-details">
+          <span>fredj@resetmanagement.tn</span>
+          <span>+216 XX XXX XXX</span>
+          <span>resetmanagement.tn</span>
+        </div>
+      </div>
+
+      <div class="cta-block">
+        <a class="btn-primary" href="mailto:fredj@resetmanagement.tn?subject=GO - Offre RESET Gen Z">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Répondre « GO »
+        </a>
+        <button class="btn-secondary" onclick="window.print()">
+          ⬇ Télécharger PDF
+        </button>
+        <div class="validity-badge">⏱ Offre valable 15 jours · REF-RST-2026-001</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="footer-bar">
+    <div class="left">RESET Management · OCTOGO · Tunis, Tunisie</div>
+    <div class="right">Document confidentiel · Usage restreint · © 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
